@@ -401,6 +401,4 @@ Good things to publish alongside it: the eval set, the `latest.md` from your rea
 
 ---
 
-## License
 
-MIT. Add a `LICENSE` file with your name before publishing.
