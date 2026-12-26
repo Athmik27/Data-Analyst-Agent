@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "data-analyst-agent"
+version = "0.1.0"
+description = "Production-style agentic data analyst: planner/executor/verifier, MCP tools, BM25 RAG, cost-aware model routing, guardrails, evals."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.5",
+  "fastapi>=0.110",
+  "uvicorn>=0.27",
+  "httpx>=0.26",
+  "pandas>=2.0",
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "rank-bm25>=0.2.2",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.40"]
+ui = ["streamlit>=1.32"]
+mcp = ["mcp>=1.0"]
+dev = ["pytest>=8", "pytest-cov"]
+all = ["anthropic>=0.40", "streamlit>=1.32", "mcp>=1.0", "pytest>=8", "pytest-cov"]
+
+[project.scripts]
+dab = "dab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dab = ["data/*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
